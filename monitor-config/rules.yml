@@ -1,0 +1,51 @@
+groups:
+  - name: telco_infrastructure_alerts
+    rules:
+      # HTTP down qua Blackbox
+      - alert: Service_HTTP_Down
+        expr: probe_success{job="blackbox"} == 0
+        for: 10s
+        labels:
+          severity: P1_CRITICAL
+          action_required: execute_restart_procedure
+          zone: VN-HCM-Zone1
+        annotations:
+          summary: "HTTP endpoint down"
+          description: "Blackbox probe to cdn-edge-sgn-01:80 failed."
+
+      # Content integrity: HTTP 200 nhưng body sai
+      - alert: Web_Content_Tamper
+        expr: (probe_success{job="blackbox_health"} == 0) and (probe_http_status_code{job="blackbox_health"} == 200)
+        for: 10s
+        labels:
+          severity: P1_CRITICAL
+          action_required: execute_restart_procedure
+          zone: VN-HCM-Zone1
+        annotations:
+          summary: "Content integrity failed on /health.html"
+          description: "HTTP 200 but body mismatch (HEALTHY not found)."
+
+      # Endpoint 404
+      - alert: Web_Endpoint_NotFound
+        expr: probe_http_status_code{job="blackbox_health"} == 404
+        for: 10s
+        labels:
+          severity: P1_CRITICAL
+          action_required: execute_restart_procedure
+          zone: VN-HCM-Zone1
+        annotations:
+          summary: "Endpoint /health.html not found (404)"
+          description: "Web endpoint disappeared."
+
+      # Fallback khi cAdvisor (telemetry-agent) chết
+      - alert: TelemetryTargetDown
+        expr: up{job="infrastructure_telemetry"} == 0
+        for: 10s
+        labels:
+          severity: P1_CRITICAL
+          action_required: no_remediation
+        annotations:
+          summary: "Telemetry agent down"
+          description: "Prometheus cannot scrape cAdvisor."
+
+    

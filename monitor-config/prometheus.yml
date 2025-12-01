@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - "rules.yml"
+
+scrape_configs:
+  - job_name: 'infrastructure_telemetry'
+    static_configs:
+      - targets: ['telemetry-agent-01:8080']
+
+  - job_name: 'blackbox'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://cdn-edge-sgn-01:80
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  - job_name: 'blackbox_health'
+    metrics_path: /probe
+    params:
+      module: [http_2xx_body]
+    static_configs:
+      - targets:
+          - http://cdn-edge-sgn-01:80/health.html
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+

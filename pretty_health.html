@@ -1,0 +1,28 @@
+<!DOCTYPE html> <html lang="vi"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width,initial-scale=1" /> <title>Service Health</title> <style> :root { --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364; --ok:#36d399; --ok2:#22c55e; --txt:#e5f4ff; --muted:#96aaba; } html,body{ height:100%; margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"; background:linear-gradient(135deg,var(--bg1),var(--bg2) 40%,var(--bg3)); color:var(--txt); } .wrap{min-height:100%;display:grid;place-items:center;padding:24px;} .card{ width:min(720px,96vw); background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,0.35); backdrop-filter:blur(6px); padding:28px 28px 20px; animation:pop 500ms ease-out; } @keyframes pop{from{transform:scale(.98);opacity:.6}to{transform:scale(1);opacity:1}} .header{display:flex;align-items:center;gap:16px;margin-bottom:8px;} .badge{ display:inline-flex;align-items:center;gap:8px; background:linear-gradient(135deg,var(--ok),var(--ok2)); color:#003b1f;font-weight:700;letter-spacing:.4px; padding:8px 14px;border-radius:999px; box-shadow:0 8px 24px rgba(34,197,94,.35); } .badge svg{width:18px;height:18px} h1{margin:8px 0 0;font-size:clamp(22px,3.4vw,28px)} p{margin:6px 0;color:var(--muted)} .grid{ margin-top:16px; display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; } .tile{ background:rgba(16,185,129,0.08); border:1px solid rgba(34,197,94,0.25); border-radius:12px; padding:14px; } .k{color:#9cc2d9;font-size:12px;text-transform:uppercase;letter-spacing:.6px} .v{font-weight:700;margin-top:2px} .foot{margin-top:14px;font-size:12px;color:#9fb3c5;display:flex;justify-content:space-between;gap:8px;} .okpulse{ display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--ok2); box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite; } @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)} 70%{box-shadow:0 0 0 12px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} } code{background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:6px} </style> </head> <body> <div class="wrap"> <div class="card"> <div class="header"> <span class="badge" title="All good"> <svg viewBox="0 0 24 24" fill="none"> <path d="M20 7L9 18l-5-5" stroke="#073b22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/> </svg> STATUS: HEALTHY </span> <span class="okpulse" aria-hidden="true"></span> </div>
+
+  <h1>cdn-edge-sgn-01 · Service Health</h1>
+  <p>All systems operational. Traffic is being served normally.</p>
+
+  <div class="grid">
+    <div class="tile">
+      <div class="k">Node</div>
+      <div class="v">cdn-edge-sgn-01</div>
+    </div>
+    <div class="tile">
+      <div class="k">Region</div>
+      <div class="v">VN · HCM · Zone1</div>
+    </div>
+    <div class="tile">
+      <div class="k">Status Token</div>
+      <div class="v"><code>HEALTHY</code></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Monitored by Prometheus + Blackbox</span>
+    <span>Auto-heal Engine: enabled</span>
+  </div>
+</div>
+</div> </body> </html>
+
+
